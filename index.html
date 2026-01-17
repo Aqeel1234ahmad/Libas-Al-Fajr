@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html class="light dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Libas Al Fajr | Premium Modest Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+Arabic:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#39E079",
+                        "primary-red": "#e6194c",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                        "background-dark-red": "#211115"
+                    },
+                    fontFamily: {
+                        display: "Manrope",
+                        serif: ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .arabic-text {
+            font-family: "Noto Sans Arabic", serif;
+        }
+        
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Subtle floral pattern overlay */
+        .floral-bg {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAwUMqK4zEQ2We4UAjteJ4SCUKgoubFeeuWxkea9xCbBwclptqZu0fyydrWIi9iNtkiBRw-NOYM00WtQoCGYDU2xd-BLCVAsCARBEHYPGR5UMhWARDzGs0QELZuAH_jxIQp0hu7IpJVDoFhPkkdZcFWl4bFF3ZU8x3oVzPXECFwZfHZsurXZCM59IGR9b-xGeTHhSdzlKEyHoXv4TwozbA4FHIL864xunCtvdfHf6NtyUP1R7vTWq3wfASv7x4q0EZicNHzpgNNn1Wt), linear-gradient(to bottom, rgba(252, 248, 249, 0.9), rgba(252, 248, 249, 0.9));
+        }
+        
+        /* Product card hover effects */
+        .product-card:hover .quick-add {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        /* Fabric card hover effects */
+        .fabric-card:hover .fabric-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#1b0e11] dark:text-[#fcf8f9] transition-colors duration-300">
+    
+    <!-- Main Navigation -->
+    <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-[#f3e7ea] dark:border-[#3d2228]">
+        <div class="max-w-[1280px] mx-auto px-6 lg:px-20 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                    <div class="text-primary">
+                        <span class="material-symbols-outlined text-4xl">temple_hindu</span>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight">Libas Al Fajr</h1>
+                </div>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" onclick="showPage('home')" href="#home">Home</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" onclick="showPage('shop')" href="#shop">Shop</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" onclick="showPage('custom')" href="#custom">Custom Abaya</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" onclick="showPage('about')" href="#about">Our Story</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center bg-[#f3e7ea] dark:bg-[#3d2228] rounded-lg px-3 py-1.5 w-64 border border-transparent focus-within:border-primary/30">
+                    <span class="material-symbols-outlined text-sm text-[#974e60]">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-[#974e60]" placeholder="Search collection..." type="text"/>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+                        <span class="material-symbols-outlined">person</span>
+                    </button>
+                    <button class="p-2 hover:bg-primary/10 rounded-full transition-colors relative">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        <span class="absolute top-1 right-1 bg-primary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-background-light dark:bg-background-dark border-t border-[#f3e7ea] dark:border-[#3d2228]">
+        <div class="flex justify-around py-3">
+            <button class="flex flex-col items-center" onclick="showPage('home')">
+                <span class="material-symbols-outlined text-2xl">home</span>
+                <span class="text-xs mt-1">Home</span>
+            </button>
+            <button class="flex flex-col items-center" onclick="showPage('shop')">
+                <span class="material-symbols-outlined text-2xl">storefront</span>
+                <span class="text-xs mt-1">Shop</span>
+            </button>
+            <button class="flex flex-col items-center" onclick="showPage('custom')">
+                <span class="material-symbols-outlined text-2xl">cut</span>
+                <span class="text-xs mt-1">Custom</span>
+            </button>
+            <button class="flex flex-col items-center" onclick="showPage('about')">
+                <span class="material-symbols-outlined text-2xl">info</span>
+                <span class="text-xs mt-1">About</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <main class="max-w-[1280px] mx-auto px-6 lg:px-20">
+            <!-- Hero Section -->
+            <section class="py-12 lg:py-20">
+                <div class="grid lg:grid-cols-2 gap-12 items-center bg-[#fdfcfc] dark:bg-[#2d181d] rounded-xl overflow-hidden shadow-sm">
+                    <div class="p-8 lg:p-16 flex flex-col gap-8">
+                        <div class="space-y-4">
+                            <span class="text-primary font-bold tracking-widest text-xs uppercase">Premium Modest Wear</span>
+                            <h2 class="text-5xl lg:text-7xl font-black leading-[1.1]">Libas Al Fajr</h2>
+                            <p class="arabic-text text-2xl lg:text-3xl text-primary/80 font-medium">
+                                وقار | حیا | خوبصورتی
+                            </p>
+                            <p class="text-lg text-[#974e60] dark:text-[#d1a5b0] max-w-md">
+                                Experience the elegance of Multan's finest craftsmanship. Our Abayas are designed to offer dignity, modesty, and timeless beauty.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="bg-primary text-white px-8 py-4 rounded-lg font-bold hover:bg-primary/90 transition-all flex items-center gap-2" onclick="showPage('shop')">
+                                Shop Now <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                            <button class="bg-[#f3e7ea] dark:bg-[#3d2228] text-[#1b0e11] dark:text-white px-8 py-4 rounded-lg font-bold hover:bg-[#e7d0d6] transition-all" onclick="showPage('custom')">
+                                Customize Your Abaya
+                            </button>
+                        </div>
+                    </div>
+                    <div class="h-[400px] lg:h-[600px] bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7MVvXvLpeHf6TZhhrNlJLlCoEu6dzrU5C1XKX_Q8AqIeNicW1Lb5pbLzHkKQREda0XOzcnDf68IC65eG2V9YlnhL_mX_UuHnu8qyzk7bfQbQtSA9f4WJZJNnWOiK22o33habdbIGrG2HkK14xrlZ2sY2lHolIiSETcIY1GRtjXsBV2IAEkbCTiYZZ0_i33SJ1cDf_uEHPU8YE4BDxaFAlAwV3dTGbkbLPndYyaaDw-A-QeX59JfmE9EQ0YWtazRFcIMoITZi-X8Pf');">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Collections -->
+            <section class="py-10">
+                <div class="flex items-end justify-between px-4">
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-bold">Featured Collections</h3>
+                        <div class="h-1 w-20 bg-primary"></div>
+                    </div>
+                    <button class="text-primary font-bold text-sm hover:underline" onclick="showPage('shop')">View All Collections</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8">
+                    <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer" onclick="showPage('shop')">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBuB_cEzsaJnqS24dq6iv-gvwkY8tFZcFGAkX0as3cvdL-Owp3QK3j8JMj_BGytSX5phDw4dEaLVuDvX-8061P4G5fRudrgGWkdBh6aL5z7PAYmA6Kjba40kndddiSXtVddOvmk2OsPzsZpAJrxqTxroaC_Z7CbPQuAnnpFpKUFGqPW5tvNfRuqErBvQ0EdIlVkFSHc1eJzeKowqLSbsX_p5vuil86ewBh0E1-J5hJGmPfRqjNrqNMh1D_P8BmQJceKzaikR93J8jC');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-xl font-bold">Signature Abayas</p>
+                            <p class="text-sm opacity-80">Crepe & Silk</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer" onclick="showPage('shop')">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4RzRFKNXqPCkmPMfWhpmyAHj20ukaUT9LDgBg6eM9dKWUhgvo2owij8QUB4xg5oyoHFUpQhuIRuuT9BcUtFi0gIzp09mriw3QbmEolicCJS5X08IZRxJdATxwdsOy6cqz4uYVVfDS8rh6rOV0klR7yNCg5Ci4V01orElCzzIgLeg2Kq2IJaXCF4sXfocNh24C_30yfna17tojQbUq59L9jXO7ahDs6LQujV0ywYSZ1M0ifZBl-_m09ftMBdSfldx_A71U40yXO6CC');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-xl font-bold">Essential Hijabs</p>
+                            <p class="text-sm opacity-80">Chiffon & Jersey</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer" onclick="showPage('shop')">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDt8GMkvB9bQaEP5LnfSI6IFLPfFy-C2N6oGxCGaW0O9jiReO23tFj1dNEGOG--xM_Dea_pLZQmd3vGu_KNK-slbRZIhQ8xk_0dYDz3E9MKpIg6zhpUmVL0kR5DOCndznfNdreqZ4DfxhI1QR0LgdVR6ebWqDmecH6SvRhTzL8xPzd-d-kOpZ-uo5jRYc6NNN6icfRAWnrqxbBwa3TXn6fTOBrOUnLywEEOQ6zS5-JrOyX-s0Rdkq091YVgWE4IihZDjzrXkFQbVART');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-xl font-bold">Luxury Kaftans</p>
+                            <p class="text-sm opacity-80">Evening Wear</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer" onclick="showPage('shop')">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqjrH1cgk96Ya7-XlRmrFm95tBXWNw9sBrtAcSzsWYVzAC5WtwdqK07KBHbbgvesDJ2j2DtlqyWLAPYFr6ryc0x9BnSJZlMoRpgaUhK-FZhpNhE0b5eyaKWx5aZUHEYjqMelWLxqakFk4hCCS9OevJ17CYxca9VBF4W-JNAUFbu4TeCd7cjdPplITGqj9HoSquyLnLJWg1kf45gwyPJE3ZBFd8GpS9sqeMc9kwDvUG7QULEuua3_m1d-PN7oK1LvnJTw2GkNg1-KW_');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-xl font-bold">Silk Wraps</p>
+                            <p class="text-sm opacity-80">Floral Patterns</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-20 border-t border-[#f3e7ea] dark:border-[#3d2228]">
+                <div class="flex flex-col gap-12">
+                    <div class="text-center space-y-4 max-w-2xl mx-auto">
+                        <h3 class="text-4xl font-bold">The Libas Al Fajr Difference</h3>
+                        <p class="text-[#974e60] dark:text-[#d1a5b0]">We blend traditional Multani tailoring with modern silhouettes to provide a unique, modest experience.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="flex flex-col gap-5 p-8 rounded-2xl bg-white dark:bg-[#2d181d] border border-[#f3e7ea] dark:border-[#3d2228] shadow-sm hover:shadow-md transition-all">
+                            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-3xl">verified</span>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold">Premium Quality</h4>
+                                <p class="text-sm leading-relaxed text-[#974e60] dark:text-[#d1a5b0]">Sourced from the finest silk and crepe mills in Multan, ensuring longevity and comfort.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-5 p-8 rounded-2xl bg-white dark:bg-[#2d181d] border border-[#f3e7ea] dark:border-[#3d2228] shadow-sm hover:shadow-md transition-all">
+                            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-3xl">mosque</span>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold">Islamic Values</h4>
+                                <p class="text-sm leading-relaxed text-[#974e60] dark:text-[#d1a5b0]">Every design is vetted for modesty requirements while ensuring you feel beautiful and dignified.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-5 p-8 rounded-2xl bg-white dark:bg-[#2d181d] border border-[#f3e7ea] dark:border-[#3d2228] shadow-sm hover:shadow-md transition-all">
+                            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-3xl">straighten</span>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold">Bespoke Fit</h4>
+                                <p class="text-sm leading-relaxed text-[#974e60] dark:text-[#d1a5b0]">We offer personalized tailoring to your specific measurements for the perfect modest fit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter CTA -->
+            <section class="mb-20">
+                <div class="bg-primary rounded-2xl p-10 lg:p-20 flex flex-col items-center text-center gap-8 text-white">
+                    <div class="space-y-2">
+                        <h3 class="text-3xl lg:text-4xl font-bold">Join the Sisterhood</h3>
+                        <p class="opacity-90 max-w-lg">Get notified about new collections, exclusive drops, and styling tips from our fashion experts.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row w-full max-w-md gap-4">
+                        <input class="flex-1 rounded-lg px-6 py-4 text-[#1b0e11] border-none focus:ring-2 focus:ring-white" placeholder="Your email address" type="email"/>
+                        <button class="bg-[#1b0e11] text-white px-8 py-4 rounded-lg font-bold hover:bg-black transition-colors">Subscribe</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SHOP PAGE -->
+    <div id="shop-page" class="page">
+        <main class="max-w-[1440px] mx-auto px-6 lg:px-20 py-8">
+            <!-- Breadcrumbs -->
+            <div class="flex flex-wrap gap-2 py-4">
+                <a class="text-[#974e60] dark:text-[#c48a98] text-sm font-medium hover:underline" onclick="showPage('home')" href="#home">Home</a>
+                <span class="text-[#974e60] dark:text-[#c48a98] text-sm">/</span>
+                <span class="text-[#1b0e11] dark:text-[#fcf8f9] text-sm font-semibold">Shop All</span>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <h1 class="text-5xl font-serif font-black leading-tight tracking-tight mb-4">The Abaya Collection</h1>
+                    <p class="text-[#974e60] dark:text-[#c48a98] text-lg font-normal">Handcrafted elegance from the heart of Multan. Explore our signature silhouettes, from traditional velvet to modern linen blends.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button class="flex items-center gap-2 rounded-lg h-11 px-6 bg-[#f3e7ea] dark:bg-[#3d252a] text-[#1b0e11] dark:text-[#fcf8f9] text-sm font-bold hover:bg-[#e9d9dd] transition-colors">
+                        <span class="material-symbols-outlined text-lg">filter_list</span>
+                        <span>Filter & Sort</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Layout Split -->
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Sidebar Navigation -->
+                <aside class="w-full lg:w-64 shrink-0">
+                    <div class="flex flex-col gap-8 sticky top-28">
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-primary-red mb-6">Collections</h3>
+                            <div class="flex flex-col gap-1">
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg bg-primary-red text-white font-semibold">
+                                    <span>Abayas</span>
+                                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+                                </a>
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg hover:bg-[#f3e7ea] dark:hover:bg-[#3d252a] transition-colors group">
+                                    <span>Hijabs</span>
+                                    <span class="material-symbols-outlined text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                                </a>
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg hover:bg-[#f3e7ea] dark:hover:bg-[#3d252a] transition-colors group">
+                                    <span>5-Piece Sets</span>
+                                    <span class="material-symbols-outlined text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                                </a>
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg hover:bg-[#f3e7ea] dark:hover:bg-[#3d252a] transition-colors group" onclick="showPage('custom')">
+                                    <span>Custom Abayas</span>
+                                    <span class="material-symbols-outlined text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                                </a>
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg hover:bg-[#f3e7ea] dark:hover:bg-[#3d252a] transition-colors group">
+                                    <span>Niqabs</span>
+                                    <span class="material-symbols-outlined text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                                </a>
+                                <a class="flex items-center justify-between px-3 py-3 rounded-lg hover:bg-[#f3e7ea] dark:hover:bg-[#3d252a] transition-colors group">
+                                    <span>Accessories</span>
+                                    <span class="material-symbols-outlined text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-xl bg-primary-red/5 border border-primary-red/10">
+                            <p class="font-serif italic text-lg text-primary-red mb-2">Tailored for You</p>
+                            <p class="text-sm mb-4 text-[#974e60] dark:text-[#c48a98]">Get a custom-fitted abaya made by our master artisans in Multan.</p>
+                            <button class="w-full py-3 bg-primary-red text-white rounded-lg font-bold text-sm hover:bg-[#d01644] transition-colors" onclick="showPage('custom')">
+                                Book Consultation
+                            </button>
+                        </div>
+                        <button class="flex items-center justify-center gap-2 text-sm font-bold text-[#1b0e11] dark:text-[#fcf8f9] underline underline-offset-4">
+                            <span class="material-symbols-outlined">straighten</span>
+                            View Size Guide
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <!-- Chips/Filters -->
+                    <div class="flex gap-3 mb-8 flex-wrap">
+                        <button class="flex items-center gap-2 rounded-full bg-[#f3e7ea] dark:bg-[#3d252a] px-4 py-2 text-sm font-medium">
+                            <span>In Stock</span>
+                            <span class="material-symbols-outlined text-base">expand_more</span>
+                        </button>
+                        <button class="flex items-center gap-2 rounded-full bg-[#f3e7ea] dark:bg-[#3d252a] px-4 py-2 text-sm font-medium">
+                            <span>Sort: Newest</span>
+                            <span class="material-symbols-outlined text-base">expand_more</span>
+                        </button>
+                        <button class="flex items-center gap-2 rounded-full bg-[#f3e7ea] dark:bg-[#3d252a] px-4 py-2 text-sm font-medium text-primary-red">
+                            <span>Velvet</span>
+                            <span class="material-symbols-outlined text-base">close</span>
+                        </button>
+                        <button class="text-xs font-bold text-primary-red ml-auto uppercase tracking-tighter self-center hover:underline">Clear All</button>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-y-12 gap-x-8">
+                        <!-- Product 1 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKrK68SGvYbn82mzuMhOfQ94JebF2WdzXpU9NOJ7aomDT8NUXfkhRcw9f5Fq89ZlWQEZvyHmd06y5aIxhRvvBr4OfUx5R34Ei8yRc71ESOBHT36UjCTf81OQs6Jaau9qzGX6OWCfVQnTSwhfQ2NBqHWb31M1GLUQCvTTKq_L73vsSYQcr2BMsYR2n8AGkE8E9iBqp5AO-wgc1ZHtI1iHFuGy68hUJpbfYzoHT-1m466I7W3NipRZZEM2ZSSaGF9hmjsJ65D8uFkQLd"/>
+                                <span class="absolute top-4 left-4 bg-primary-red text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">New Arrival</span>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Midnight Velvet Abaya</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">Deep black with silver hand-stitched details</p>
+                            <p class="text-xl font-serif font-bold">PKR 14,500</p>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK0fet8M6JFt97DX7pRieIRllsj04p735moQeaDDb287CPSdzzwPWYgFhnhFKMmgaQIMdpRTQV4Ycrc8oonWh5igxWIX6U-n4OMKXToAW8z5WExNMoZwOhlMytt0d8rS0-dLkfaFPUiRmGLdnkVT53ja3Y9E-xFO8uedtoeBQ6iRoiVGXuZ99qwMXeaYocVd9peQvoXbUxqSzrv9GH0-5owbx8_FracnjDb4PFvlltubxW8GHBgj2nzhE8vFHpq670XypyrMrnNkGJ"/>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Dusty Rose Linen Set</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">3-Piece breathable summer essentials</p>
+                            <p class="text-xl font-serif font-bold">PKR 12,200</p>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATE42l94ffZZQ-4Dqc-IKynDMKCqo-B2AjdbNsjFG18qX-8pxeZ_11hbqBI8GtCruOT5S5xp3wG16MZQDRwBawNa73JJQGlJDpjqGNO3XQzavz64wUDB2-9SK5DM6h6hhWsjD1DmCQxd5xRs6LljphZ1uPF4Oz0FH0Z2ybWTpu9pigntx7QiNrMG5_Z826lWGGBK7kIiA_M91UnsbpGn7FirO8DpGwpPtBgQWqLU7UlyUoVpZtI-X13gZ_wfNPQE7fxCAqv9aijoi0"/>
+                                <span class="absolute top-4 left-4 bg-background-dark text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Heritage Edition</span>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Multani Blue Artisan Abaya</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">Hand-embroidered Multani motifs</p>
+                            <p class="text-xl font-serif font-bold">PKR 18,900</p>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGU5Lsv5SpI_LFeBbrialiv28Nvtd4I8WvzjFYoeRW4p6RwGoyieDbFe5nRL3pwC9rXDQBLbNKVqE0EDOWqaoPw1oWtAmmdZJhveOi4AmrBXobb-EW3erGAmSAYwVpU6ORpbE0-il514l0p1_IMemK_8eCvTD-PIn27aP8lm4VsLwcZKy7HFmEulqpE4urVOTWTWT4K9-LiQPUiPixeuzuBKrm5zxItiPdmusSeleR_p7F0qdRReToOrBOseArkuZNNgFkjEoXi2Z4"/>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Cloud Silk Chiffon Hijab</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">Premium weighted silk in dove grey</p>
+                            <p class="text-xl font-serif font-bold">PKR 3,500</p>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXJeYkyCTzBxNpVVEZhpPXO059RZEpFHfFAV1UNVFwEtnMtrS2mT14AcvbjwRHhupBWnSMT3bW2EirDVJ4isM87WDLNgBtYnpyMZYeYFXZIHZ1kyQOmQkCk8ZSdX-p6a02TL4UouvmgwffzGw1tkpGiDIqpvoplf0UQGJIVqFKwrsdMRgp0qioB_Utq5N_RvwSZ0-wURsNqzk-nOSLvJ1hoqEh38cZVFm25Ktyagn7vnvKmWHQgll6M7jHM_S5RXZ4wLtroEv45jIl"/>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Forest Pearl Closed Abaya</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">Elegant A-line with pearl cuffs</p>
+                            <p class="text-xl font-serif font-bold">PKR 15,000</p>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="product-card group cursor-pointer">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-[#f3e7ea]">
+                                <img class="w-full h-full object-cover product-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdj3kvKoungj9cUgVysLIj5C-EwkUtLj0BGcgVyZTFkFGSx6GgzSuSjJ2ckl4hIgwUM-fBiAIZ7M9JvknKUj2Baf2VrKnnCdh49m_ymLSxVirKqvCj0ZyJbn--A2z0RlWOZGKPMVqCWgbcxZzUzDKqa-W7gVz5ssOaeFvXKVzlR02Q9-hVXRCrFdu_XKF5s_9xiN00AQ-i14xrVJYRn9L0EQb5mJ2c3X17dFmjNQXwguQ72xP6kEp3vpMc1B3EQou6wG-HSX92rU0K"/>
+                                <span class="absolute top-4 left-4 bg-primary-red/20 text-primary-red border border-primary-red/30 px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Limited Stock</span>
+                                <div class="quick-add absolute bottom-4 left-4 right-4 opacity-0 translate-y-2 transition-all duration-300">
+                                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm shadow-xl hover:bg-black hover:text-white transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-primary-red transition-colors">Sienna 2-Layer Niqab Set</h3>
+                            <p class="text-[#974e60] dark:text-[#c48a98] text-sm mb-2">Breathable Korean chiffon</p>
+                            <p class="text-xl font-serif font-bold">PKR 4,200</p>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-20 flex justify-center gap-2">
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#f3e7ea] dark:bg-[#3d252a] hover:bg-primary-red hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-red text-white font-bold">1</button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#f3e7ea] dark:bg-[#3d252a] hover:bg-primary-red/20 transition-colors">2</button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#f3e7ea] dark:bg-[#3d252a] hover:bg-primary-red/20 transition-colors">3</button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#f3e7ea] dark:bg-[#3d252a] hover:bg-primary-red hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CUSTOM ABAYA PAGE -->
+    <div id="custom-page" class="page">
+        <main class="max-w-[1200px] mx-auto pb-20">
+            <!-- Hero Section -->
+            <section class="px-4 py-12 md:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-primary-red/10 rounded-xl blur-2xl group-hover:bg-primary-red/20 transition-all"></div>
+                        <div class="relative w-full aspect-[4/5] bg-center bg-cover rounded-xl shadow-2xl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDwQWy022abWXNJsfKIzui-WHEvAfPkLO1b7AVKRYO0STDPEiXPfC4A9p-pUkDXojbEAOc2RNEbiB9tGvnIWmxKQ8HA7HpI11VvrdNd5YNIDp0OXh9w-Q0YJ7Z-L4kHcOI2jVqJHLKh9z1W7-1iBukOvVzn-DAGjRtyWTkBM0VWPPVGEo1ALcXSqAzdVK6OdVj8CV29I-pr7X6Yo3toOcWPhCROMjwhCM0sw8cIGgdVq-v-URSRLiBIHjL9cXcOQEzoKfyBBkMEdOrs");'></div>
+                    </div>
+                    <div class="flex flex-col gap-8">
+                        <div class="space-y-4">
+                            <span class="text-primary-red font-bold tracking-widest text-xs uppercase bg-primary-red/10 px-3 py-1 rounded-full">Bespoke Tailoring</span>
+                            <h1 class="text-4xl md:text-6xl font-black text-[#1b0e11] dark:text-white leading-[1.1]">
+                                The Art of <br/><span class="text-primary-red">Bespoke</span> Modesty
+                            </h1>
+                            <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg">
+                                Experience the luxury of hand-stitched Abayas tailored specifically to your silhouette in Multan. Every stitch tells a story of elegance and precision.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="bg-primary-red text-white px-8 py-4 rounded-xl text-lg font-bold flex items-center gap-2 hover:bg-primary-red/90 transition-all shadow-xl shadow-primary-red/30">
+                                Start Custom Order <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                            <button class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                                View Fabric Swatches
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Craftsmanship Timeline -->
+            <section class="py-16 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold dark:text-white">Our Craftsmanship Process</h2>
+                    <div class="w-16 h-1 bg-primary-red mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="relative flex flex-col items-center text-center group">
+                        <div class="size-16 bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-lg mb-4 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary-red text-3xl">chat_bubble</span>
+                        </div>
+                        <h4 class="font-bold text-lg dark:text-white">Style Consultation</h4>
+                        <p class="text-gray-500 text-sm mt-2">Discuss your vision with our expert designers via WhatsApp.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center group">
+                        <div class="size-16 bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-lg mb-4 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary-red text-3xl">texture</span>
+                        </div>
+                        <h4 class="font-bold text-lg dark:text-white">Fabric Selection</h4>
+                        <p class="text-gray-500 text-sm mt-2">Choose from our premium Nida, Chiffon, or Lexus fabrics.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center group">
+                        <div class="size-16 bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-lg mb-4 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary-red text-3xl">straighten</span>
+                        </div>
+                        <h4 class="font-bold text-lg dark:text-white">Precision Measurements</h4>
+                        <p class="text-gray-500 text-sm mt-2">Guided size tailoring ensures the perfect fit for your silhouette.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center group">
+                        <div class="size-16 bg-white dark:bg-gray-800 rounded-2xl flex items-center justify-center shadow-lg mb-4 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary-red text-3xl">content_cut</span>
+                        </div>
+                        <h4 class="font-bold text-lg dark:text-white">Master Crafting</h4>
+                        <p class="text-gray-500 text-sm mt-2">Expert stitching by Multan's finest traditional artisans.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fabric Gallery -->
+            <section class="py-16 px-4 bg-white/50 dark:bg-gray-900/30 rounded-3xl">
+                <div class="flex flex-col md:flex-row items-end justify-between mb-12 gap-4">
+                    <div class="max-w-xl">
+                        <h2 class="text-3xl font-bold dark:text-white">Premium Fabric Gallery</h2>
+                        <p class="text-gray-500 mt-2">Touch the texture through visuals. We source only the finest export-quality fabrics for our bespoke collection.</p>
+                    </div>
+                    <a class="text-primary-red font-bold flex items-center gap-1 hover:underline" href="#">Download Fabric Guide <span class="material-symbols-outlined">download</span></a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Nida Fabric -->
+                    <div class="fabric-card relative overflow-hidden rounded-2xl aspect-[3/4] shadow-xl">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDK1rkhq2Sxijg6qBbia3sPe3N5T1g3DR5JHzkxuEZZ2XpF0c3fegaUgES_u5036xhxaJo136TTTw_-kGq80eC4Hknv9sYAvU2u-2pDP5Eescb6dGHzp4QLczHNM49VsRuZHANdpkcyzi5SDct_XlK2Fctj3e9-hstAR3wF4FMLCHKqir0JSU23Hh-d7tetZbhSw6il1RVmzMrPfJewB3tFfEr8k_qAza0AGIu275IyCK7n_imR-a11UVB8sxKr7hxXl7C8rVbxoR6e');"></div>
+                        <div class="fabric-overlay absolute inset-0 bg-gradient-to-t from-[#1b0e11] via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold">Korean Nida</h3>
+                            <p class="text-sm text-gray-200 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Ultra-soft, matte finish, and crease-resistant. Ideal for everyday elegance.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="size-4 rounded-full bg-black border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#3d2b1f] border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#1c2e4a] border border-white"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chiffon Fabric -->
+                    <div class="fabric-card relative overflow-hidden rounded-2xl aspect-[3/4] shadow-xl">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqUvlvYzVp-XZ3OfU0Rv74o-aiNMTuN1OmhCKPa0huJ_gnBTBePGZVmMYpb0-9meiZakffOezZAv1QeYaxMw3DCagODjSGnCNcS0xytUwAGBd-v1O7mCN6w3lxU4UO-EyxZRV3Ru80Sg6CAKPHbnjR1T7U2t5vU6vIy9gshGCp_UY7ZzGJ2voKRNQdXqKy6rdX48_TDe56Y3IAxHq7wbhv4OhUmP3UIaaxgRo6-YAdvN1RGmJYTerYMHwJp3BhWCx-RJ7JFuHnRtsW');"></div>
+                        <div class="fabric-overlay absolute inset-0 bg-gradient-to-t from-[#1b0e11] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold">Premium Chiffon</h3>
+                            <p class="text-sm text-gray-200 mt-2">Breathable, lightweight, and flowy. Perfect for layering and occasions.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="size-4 rounded-full bg-[#d2b48c] border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#f5f5dc] border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#967969] border border-white"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lexus Fabric -->
+                    <div class="fabric-card relative overflow-hidden rounded-2xl aspect-[3/4] shadow-xl">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNiXpk4e9c93kUyVrAOfcCTrJ5M-DR3p42tYA49tXMO-HjVfSRwwpVhZ5Gpoakyf3xW0ER-dnszBQ6V_vGofEUKcLb6XrUWU43pdC2Dy1GOgK2Q0vmOxCi2_cFxMAgL4K8_Z5KEZPkjVIKDl0MdM2KER5JyHKIJrjbpC-WDd1raLa1ZVPXNW0EaxMEaHa-5pdSYnX5pPdc-Y37m2Hv_saMKVwwO22SUsQvwb_HSDsU9XFHXPq_Dv0xZr05LVuCsbEArjohlYUzhVv-');"></div>
+                        <div class="fabric-overlay absolute inset-0 bg-gradient-to-t from-[#1b0e11] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <h3 class="text-2xl font-bold">Lexus Crepe</h3>
+                            <p class="text-sm text-gray-200 mt-2">Durable, medium-weight with a subtle sheen. Best for structured designs.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="size-4 rounded-full bg-black border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#4a0e0e] border border-white"></span>
+                                <span class="size-4 rounded-full bg-[#2e1a47] border border-white"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Size Guide Section -->
+            <section class="py-20 px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-1 space-y-6">
+                        <h2 class="text-3xl font-bold dark:text-white">Size Selection Guide</h2>
+                        <p class="text-gray-500">Choosing the right size is crucial for your custom Abaya. Our sizes are based on your height and preferred bust fit.</p>
+                        <div class="bg-primary-red/5 p-6 rounded-2xl border border-primary-red/10">
+                            <h4 class="font-bold flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary-red">info</span>
+                                Pro Tip
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">If you are between sizes, we recommend choosing the larger size for a more modest, flowy silhouette.</p>
+                        </div>
+                        <div class="aspect-square bg-white dark:bg-gray-800 rounded-2xl p-4 flex items-center justify-center border border-gray-100 dark:border-gray-700 shadow-sm">
+                            <div class="w-full h-full border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl flex items-center justify-center text-center p-8">
+                                <div>
+                                    <span class="material-symbols-outlined text-5xl text-gray-300 mb-2">woman_2</span>
+                                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest">How to Measure Illustration</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 overflow-x-auto">
+                        <table class="w-full text-left border-collapse bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-700/50">
+                                    <th class="p-4 font-bold text-gray-700 dark:text-gray-200">Abaya Size</th>
+                                    <th class="p-4 font-bold text-gray-700 dark:text-gray-200">Recommended Height</th>
+                                    <th class="p-4 font-bold text-gray-700 dark:text-gray-200">Bust (inches)</th>
+                                    <th class="p-4 font-bold text-gray-700 dark:text-gray-200">Length (inches)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="p-4 font-medium dark:text-gray-300">52 (Small)</td>
+                                    <td class="p-4 text-gray-500">5'0" - 5'2"</td>
+                                    <td class="p-4 text-gray-500">20"</td>
+                                    <td class="p-4 text-gray-500">52"</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="p-4 font-medium dark:text-gray-300">54 (Medium)</td>
+                                    <td class="p-4 text-gray-500">5'3" - 5'4"</td>
+                                    <td class="p-4 text-gray-500">22"</td>
+                                    <td class="p-4 text-gray-500">54"</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="p-4 font-medium dark:text-gray-300">56 (Large)</td>
+                                    <td class="p-4 text-gray-500">5'5" - 5'6"</td>
+                                    <td class="p-4 text-gray-500">24"</td>
+                                    <td class="p-4 text-gray-500">56"</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="p-4 font-medium dark:text-gray-300">58 (XL)</td>
+                                    <td class="p-4 text-gray-500">5'7" - 5'8"</td>
+                                    <td class="p-4 text-gray-500">26"</td>
+                                    <td class="p-4 text-gray-500">58"</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="p-4 font-medium dark:text-gray-300">60 (XXL)</td>
+                                    <td class="p-4 text-gray-500">5'9" - 6'0"</td>
+                                    <td class="p-4 text-gray-500">28"</td>
+                                    <td class="p-4 text-gray-500">60"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-4 text-xs text-gray-400 italic">* All measurements are in inches. Custom lengths available upon request.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about-page" class="page">
+        <main class="flex-1">
+            <!-- Hero Section -->
+            <section class="px-4 py-8 md:px-10 lg:px-20 max-w-[1440px] mx-auto">
+                <div class="relative overflow-hidden rounded-xl aspect-[21/9] flex items-center justify-center text-center p-8 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxkcEDYV2orM0VhnjR1qhAt-e_spweaIjjiDjCt4-w33n4Rp-IALqnOM-5rr6eAK-K_ZI6PKfS9NP6HboxNOMeeeJKefGqOgim_v0xOZ6C-cXuCqem5pobOMKOLEGdwZm6GaKxq12aqKnUaSN0Of2rrzjw3kjWi_wPQeaSnesE_GUgF-4kqbC0NoZJJzn7QcjcC_cur_TbXL7dz3MBf6qELjyy-T0fBytvTJEAg-4OxSEsYOpsI5cTc1t-81F2XR7tf1XpCstx9PBe');">
+                    <div class="max-w-3xl space-y-6">
+                        <h1 class="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                            The Intersection of Modesty & Grace
+                        </h1>
+                        <p class="text-white/90 text-lg md:text-xl font-light max-w-2xl mx-auto">
+                            Redefining contemporary modest fashion from the heart of Multan, Pakistan.
+                        </p>
+                        <div class="pt-4">
+                            <button class="bg-primary-red text-white px-8 py-3 rounded-lg font-bold hover:bg-primary-red/90 transition-all flex items-center gap-2 mx-auto">
+                                Our Story <span class="material-symbols-outlined">arrow_downward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Narrative Section: Our Heritage -->
+            <section class="py-20 px-6 max-w-[1200px] mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-6">
+                        <div class="inline-block px-3 py-1 bg-primary-red/10 text-primary-red rounded-full text-xs font-bold tracking-widest uppercase">Our Heritage</div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-[#1b0e11] dark:text-white leading-tight">Born in the City of Saints</h2>
+                        <p class="text-lg text-[#974e60] dark:text-gray-400 leading-relaxed">
+                            Founded in the historic city of Multan, Libas Al Fajr honors local craftsmanship while embracing modern silhouettes. We believe that modesty is not just a dress code, but a state of mind—a reflection of purity, dignity, and inner peace.
+                        </p>
+                        <p class="text-lg text-[#974e60] dark:text-gray-400 leading-relaxed">
+                            Every piece we create is a tribute to the Multani artisans whose hands have preserved the secrets of fine embroidery and weaving for generations.
+                        </p>
+                        <div class="pt-4 border-l-4 border-primary-red pl-6 italic text-[#1b0e11] dark:text-white font-medium text-xl">
+                            "We don't just design garments; we weave stories of faith and elegance into every thread."
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="rounded-xl overflow-hidden aspect-[4/5] shadow-2xl">
+                            <img alt="Traditional tailoring equipment and fabric" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2WKCEfFvizkZ8vLZgaL6U-6yhvs2-J4HPuvKhOW_yZ2g1E0tJNyJe6CzGkKdhgD9xeCoU99JP0LoZ4faxPNGfZglXPqOYi66O0vU4tf72wabDKF8v_uTzBgOnLK-aC3o4CcjJsR-eN1nGPicPyhXyS1Fg8xU0xP3_Z-OUjVeG2NOfiGN1GpwNYwMsvkhWkLb49GsDXHgM_G9hDzVrzVpo98Vr_cj9DKyqsbarXRmwcbgsT71EeHwZkk-Di9TjN_5SF0rJRm7MbZmL"/>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white dark:bg-background-dark p-4 rounded-lg shadow-xl border border-[#f3e7ea] dark:border-[#3d2a2e] hidden lg:block">
+                            <p class="text-primary-red font-bold text-2xl">Est. 2018</p>
+                            <p class="text-xs uppercase tracking-widest opacity-60">Multan, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Section: Values -->
+            <section class="bg-[#fcf8f9] dark:bg-[#2a1a1e] py-20 px-6">
+                <div class="max-w-[1200px] mx-auto">
+                    <div class="text-center mb-16 space-y-4">
+                        <h2 class="text-3xl md:text-4xl font-bold">The Pillars of Libas Al Fajr</h2>
+                        <p class="text-[#974e60] dark:text-gray-400 max-w-2xl mx-auto">Guided by Islamic values of purity, modesty, and excellence, our brand stands on three core principles.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-[#f3e7ea] dark:border-[#3d2a2e] hover:shadow-lg transition-shadow">
+                            <span class="material-symbols-outlined text-primary-red text-4xl mb-4">diamond</span>
+                            <h3 class="text-xl font-bold mb-3">Ethical Tailoring</h3>
+                            <p class="text-[#974e60] dark:text-gray-400">Precision in every stitch, ensuring comfort without compromise. We prioritize fair wages and sustainable production.</p>
+                        </div>
+                        <div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-[#f3e7ea] dark:border-[#3d2a2e] hover:shadow-lg transition-shadow">
+                            <span class="material-symbols-outlined text-primary-red text-4xl mb-4">handyman</span>
+                            <h3 class="text-xl font-bold mb-3">Local Craftsmanship</h3>
+                            <p class="text-[#974e60] dark:text-gray-400">Celebrating the rich textile history of Multan. We collaborate directly with local artisans to keep traditions alive.</p>
+                        </div>
+                        <div class="bg-white dark:bg-background-dark p-8 rounded-xl border border-[#f3e7ea] dark:border-[#3d2a2e] hover:shadow-lg transition-shadow">
+                            <span class="material-symbols-outlined text-primary-red text-4xl mb-4">self_improvement</span>
+                            <h3 class="text-xl font-bold mb-3">Faith-Led Design</h3>
+                            <p class="text-[#974e60] dark:text-gray-400">Every silhouette is designed to provide full coverage and grace, allowing the wearer to move with confidence and piety.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Headline & Image Grid: Materiality -->
+            <section class="py-20 px-6 max-w-[1200px] mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 font-display">The Materiality of Grace</h2>
+                    <div class="h-1 w-20 bg-primary-red mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-cover bg-center flex flex-col gap-3 rounded-lg justify-end p-6 aspect-[3/4] group overflow-hidden relative" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4Dt1uzO4ImpDtvZxGeP9zn51qNq0KUaRXBtwoudm7ho9yVHlWzNcxhoTBJRXqHHOnqUTSHdNdTyC4bBRXsluK3LEHUPlpDKNOxLPSVSi2xU7nJnZGzJcjlZVYRe0tal8DKi611dI7y_XK90u2hhlc40Tru-YfpNOBo5JWxX81TdfA7KSk2wRbpa8xlKz0Hn7rPWwaa3UjRwmRAKn6UOvkvToz3tuZflenP_lSWbpuyVCeP1G_O99SSccEq06PDoK4erQPpYQZiP1w');">
+                        <p class="text-white text-lg font-bold leading-tight relative z-10">Breathable Linens</p>
+                        <div class="absolute inset-0 bg-primary-red/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="bg-cover bg-center flex flex-col gap-3 rounded-lg justify-end p-6 aspect-[3/4] group overflow-hidden relative" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBypihpQPuufyyaCrSgHvvDaLE5nvBi2q_zRuDNooa82Oa26QM0x8ejITqRGpTTr7PRmKqDSoHuTXOY_04ZP2CAmo1Deuc8N3GL1Tj4CACOn4Hoffu78PPRfBrvg9TA_pQY5NfaNZF1zoqczPGqk5FlezXyDmoMY2oheKQshDdXs18xH0IWwNQ-9rENMjm077ta_KGOC7jBe5EwV4jeGhcg1aKz4YA7_195cJOiu1NV_gvTmHLCbpvD8D66nmtXIh-s13aFG_DhA3K');">
+                        <p class="text-white text-lg font-bold leading-tight relative z-10">Pure Silks</p>
+                        <div class="absolute inset-0 bg-primary-red/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="bg-cover bg-center flex flex-col gap-3 rounded-lg justify-end p-6 aspect-[3/4] group overflow-hidden relative" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQB6Exk4vJ0eCiqFIUVqfkkfQbYCCA7EkN0gnwcAIs3QMtLIW4mbculjB94sIJMTGovjZDnvfiKeqEzm7atVhPgWdxGruZxHF1FL4XezouJ3E9aiuay3VeHg7D_8mYB6SmbCBcu3a0iOCNJpFYr4-ogCuPYfV1kZ5BJEJSZjDQqM2T35NVqIqtYslHZTSinV0o165QYtnCA72nBeN9agd02MfCIvknlJw-JFf0YTAB5lkEZh3tuJ5CPJlIWul2FZt3Oq0pgmfBWhW5');">
+                        <p class="text-white text-lg font-bold leading-tight relative z-10">Traditional Weaves</p>
+                        <div class="absolute inset-0 bg-primary-red/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="bg-cover bg-center flex flex-col gap-3 rounded-lg justify-end p-6 aspect-[3/4] group overflow-hidden relative" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYd77tnu9bqe_iVSjhriQqfVselcLxXjWwRuyokBcHQd45vpgsYPIWrUB-eiDb1dw8SIvVRt6-WFH6uEdWgXpruB46_pVyXuyQ_vWm755Zm27JQ4fD1KOYWS5Y4cS0UcZXbAmc5QA4xYK2JJ72WWXPpzRLmjGdhjQ-WoV5a1m3ZbMRHlbFoW6CUagfwow4bOtZlE6WlJ386uDDg2l3Zexc2MOIfZ8P-kom3jUhaCbyN2Cjpgyled6dewn1bDb7Y8NtaJZ9TUtqaEGE');">
+                        <p class="text-white text-lg font-bold leading-tight relative z-10">Hand-Picked Cottons</p>
+                        <div class="absolute inset-0 bg-primary-red/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action Footer -->
+            <section class="py-20 bg-[#1b0e11] text-white">
+                <div class="max-w-[800px] mx-auto text-center px-6 space-y-8">
+                    <h2 class="text-3xl md:text-4xl font-light">Experience the harmony of <span class="font-bold text-primary-red italic">Modesty</span> and <span class="font-bold text-primary-red italic">Comfort</span>.</h2>
+                    <p class="text-gray-400 text-lg">Join us in celebrating a lifestyle defined by grace. Explore our latest collection inspired by the timeless spirit of Multan.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                        <button class="bg-primary-red text-white px-10 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform" onclick="showPage('shop')">Shop The Collection</button>
+                        <button class="border border-white/20 text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition-colors">Contact Our Atelier</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-white dark:bg-[#1a0c0f] border-t border-[#f3e7ea] dark:border-[#3d2228] pt-20 pb-10">
+        <div class="max-w-[1280px] mx-auto px-6 lg:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="text-primary">
+                        <span class="material-symbols-outlined text-3xl">temple_hindu</span>
+                    </div>
+                    <h2 class="text-lg font-bold">Libas Al Fajr</h2>
+                </div>
+                <p class="text-sm text-[#974e60] dark:text-[#d1a5b0] leading-relaxed">
+                    Multan's leading name in premium modest wear. Crafting elegance with dignity since 2018.
+                </p>
+                <div class="flex gap-4">
+                    <a class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+                        <span class="material-symbols-outlined text-lg">share</span>
+                    </a>
+                    <a class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+                        <span class="material-symbols-outlined text-lg">public</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Shop</h4>
+                <ul class="space-y-4 text-sm text-[#974e60] dark:text-[#d1a5b0]">
+                    <li><a class="hover:text-primary transition-colors" onclick="showPage('shop')" href="#shop">New Arrivals</a></li>
+                    <li><a class="hover:text-primary transition-colors" onclick="showPage('shop')" href="#shop">Abayas</a></li>
+                    <li><a class="hover:text-primary transition-colors" onclick="showPage('shop')" href="#shop">Hijabs</a></li>
+                    <li><a class="hover:text-primary transition-colors" onclick="showPage('shop')" href="#shop">Sale</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Information</h4>
+                <ul class="space-y-4 text-sm text-[#974e60] dark:text-[#d1a5b0]">
+                    <li><a class="hover:text-primary transition-colors" href="#">Size Guide</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Shipping Policy</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Return & Exchange</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Contact Us</h4>
+                <ul class="space-y-4 text-sm text-[#974e60] dark:text-[#d1a5b0]">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary">location_on</span>
+                        <span>Cantonment Area, Mall Road, Multan, Pakistan</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">call</span>
+                        <span>+92 300 1234567</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">mail</span>
+                        <span>salaam@libasalfajr.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1280px] mx-auto px-6 lg:px-20 mt-20 pt-8 border-t border-[#f3e7ea] dark:border-[#3d2228] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#974e60]">
+            <p>© 2024 Libas Al Fajr. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a class="fixed bottom-20 lg:bottom-8 right-4 lg:right-8 z-[60] bg-[#25D366] text-white flex items-center gap-3 px-4 lg:px-6 py-3 lg:py-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all group" href="https://wa.me/923001234567?text=Hi%20Libas%20Al%20Fajr,%20I'm%20interested%20in%20a%20custom%20Abaya..." target="_blank">
+        <div class="relative">
+            <span class="material-symbols-outlined text-2xl lg:text-3xl">chat</span>
+            <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            </span>
+        </div>
+        <div class="hidden lg:flex flex-col items-start leading-none">
+            <span class="text-[10px] uppercase font-bold tracking-widest opacity-80">Order via</span>
+            <span class="text-lg font-bold">WhatsApp</span>
+        </div>
+    </a>
+
+    <!-- Page Navigation Script -->
+    <script>
+        // Show initial page
+        showPage('home');
+        
+        // Handle URL hash changes
+        window.addEventListener('hashchange', function() {
+            const page = window.location.hash.substring(1) || 'home';
+            showPage(page);
+        });
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(`${pageId}-page`);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Update URL hash
+            window.location.hash = pageId;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update navigation active states
+            updateNavActiveState(pageId);
+        }
+        
+        function updateNavActiveState(pageId) {
+            // Update main navigation
+            const navLinks = document.querySelectorAll('nav a, .mobile-nav button');
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                if (link.getAttribute('onclick')?.includes(`'${pageId}'`)) {
+                    link.classList.add('text-primary', 'border-b-2', 'border-primary');
+                }
+            });
+        }
+        
+        // Initialize based on URL hash
+        document.addEventListener('DOMContentLoaded', function() {
+            const initialPage = window.location.hash.substring(1) || 'home';
+            showPage(initialPage);
+        });
+    </script>
+</body>
+</html>
